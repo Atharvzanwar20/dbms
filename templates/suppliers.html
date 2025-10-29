@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-2xl font-semibold">Suppliers</h2>
+
+<div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+  {% for s in suppliers %}
+
+  <div class="card hover:shadow-lg">
+
+    <div class="flex items-center gap-3">
+
+      <span class="icon-badge bg-teal-100 text-teal-600"><i data-lucide="truck" class="w-4 h-4"></i></span>
+
+      <div>
+
+        <p class="font-semibold">{{ s.name }}</p>
+
+        <p class="text-sm text-slate-600">{{ s.address }}</p>
+
+        <p class="text-sm text-slate-600">Contact: {{ s.contact_no }}</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  {% endfor %}
+
+</div>
+
+{% endblock %}

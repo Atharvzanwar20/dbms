@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-semibold">Key features</h2>
+<div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  <div class="feature-card">
+    <i data-lucide="pill" class="w-6 h-6"></i>
+    <h3 class="font-semibold mt-2">Stock management</h3>
+    <p class="text-sm text-slate-600">Track quantities, pricing, and categories with low-stock alerts.</p>
+  </div>
+  <div class="feature-card">
+    <i data-lucide="clock" class="w-6 h-6"></i>
+    <h3 class="font-semibold mt-2">Expiry alerts</h3>
+    <p class="text-sm text-slate-600">Highlight items expiring within 30 days with badges.</p>
+  </div>
+  <div class="feature-card">
+    <i data-lucide="file-text" class="w-6 h-6"></i>
+    <h3 class="font-semibold mt-2">Orders & prescriptions</h3>
+    <p class="text-sm text-slate-600">Create orders linked to customers and medicines.</p>
+  </div>
+  <div class="feature-card">
+    <i data-lucide="truck" class="w-6 h-6"></i>
+    <h3 class="font-semibold mt-2">Supplier management</h3>
+    <p class="text-sm text-slate-600">Maintain supplier info for replenishment workflows.</p>
+  </div>
+  <div class="feature-card">
+    <i data-lucide="users" class="w-6 h-6"></i>
+    <h3 class="font-semibold mt-2">Customer directory</h3>
+    <p class="text-sm text-slate-600">Search and view customer contact details easily.</p>
+  </div>
+  <div class="feature-card">
+    <i data-lucide="shield-check" class="w-6 h-6"></i>
+    <h3 class="font-semibold mt-2">Role-based access</h3>
+    <p class="text-sm text-slate-600">Secure login with admin, pharmacist, and doctor roles.</p>
+  </div>
+</div>
+{% endblock %}

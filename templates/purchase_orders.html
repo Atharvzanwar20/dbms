@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <h2 class="text-3xl font-bold text-slate-800 flex items-center gap-2">
+    <i data-lucide="truck" class="w-7 h-7 text-sky-600"></i> Purchase Orders
+  </h2>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+  <!-- Purchase Orders List -->
+  <div class="lg:col-span-2">
+    <div class="card">
+      <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+        <i data-lucide="list" class="w-5 h-5 text-teal-600"></i> All Purchase Orders
+      </h3>
+      <div class="divide-y divide-slate-200">
+        {% for po in purchase_orders %}
+        <div class="accordion-item">
+          <div class="flex justify-between items-center px-4 py-3">
+            <div>
+              <p class="font-semibold">PO #{{ po.po_id }}</p>
+              <p class="text-xs text-slate-500">Supplier: {{ po.supplier.name }} • Date: {{ po.date.strftime("%Y-%m-%d") }}</p>
+            </div>
+            <form method="post" action="{{ url_for('update_po_status', po_id=po.po_id) }}">
+              <select name="status" class="input text-xs" onchange="this.form.submit()">
+                <option value="Pending" {% if po.status=='Pending' %}selected{% endif %}>Pending</option>
+                <option value="Received" {% if po.status=='Received' %}selected{% endif %}>Received</option>
+                <option value="Cancelled" {% if po.status=='Cancelled' %}selected{% endif %}>Cancelled</option>
+              </select>
+            </form>
+          </div>
+          <div class="px-4 pb-4">
+            <table class="min-w-full text-sm border border-slate-200 rounded-md">
+              <thead class="bg-slate-100 text-slate-600">
+                <tr>
+                  <th class="th">Medicine</th>
+                  <th class="th text-right">Qty</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                {% for it in po.items %}
+                <tr>
+                  <td class="td">{{ it.medicine.name }}</td>
+                  <td class="td text-right">{{ it.quantity }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Purchase Order Form -->
+  <div class="card">
+    <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+      <i data-lucide="plus-circle" class="w-5 h-5 text-sky-600"></i> New Purchase Order
+    </h3>
+    <form method="post" class="space-y-4">
+      <div class="form-field">
+        <label class="label">Supplier</label>
+        <select name="supplier_id" class="input" required>
+          {% for s in suppliers %}
+            <option value="{{ s.supplier_id }}">{{ s.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="label">Date</label>
+        <input type="date" name="date" class="input" value="{{ now().strftime('%Y-%m-%d') if now else '' }}">
+      </div>
+
+      <div id="itemsContainer" class="space-y-3">
+        <div class="grid grid-cols-5 gap-2 item-row">
+          <div class="col-span-3">
+            <label class="label">Medicine</label>
+            <select name="item_medicine_id[]" class="input" required>
+              {% for m in medicines %}
+                <option value="{{ m.medicine_id }}">{{ m.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="label">Qty</label>
+            <input type="number" name="item_quantity[]" class="input" min="1" value="1" required>
+          </div>
+          <div class="flex items-end">
+            <button type="button" class="btn-outline w-full" onclick="removeItemRow(this)">
+              <i data-lucide="trash" class="w-4 h-4"></i> Remove
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-secondary w-full" onclick="addItemRow()">
+        <i data-lucide="plus" class="w-4 h-4"></i> Add another medicine
+      </button>
+
+      <button type="submit" class="btn-primary w-full">
+        <i data-lucide="check" class="w-4 h-4"></i> Submit Purchase Order
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

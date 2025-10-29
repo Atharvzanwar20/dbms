@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto">
+  <div class="card">
+    <div class="flex items-center gap-2">
+      <span class="icon-badge bg-sky-100 text-sky-600"><i data-lucide="shield" class="w-4 h-4"></i></span>
+      <p class="font-semibold">Login</p>
+    </div>
+    <form method="post" class="mt-4 space-y-3">
+      <div class="form-field">
+        <label class="label">Email</label>
+        <input type="email" name="email" class="input" placeholder="admin@pharma.com" required>
+      </div>
+      <div class="form-field">
+        <label class="label">Password</label>
+        <input type="password" name="password" class="input" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary w-full"><i data-lucide="log-in" class="w-4 h-4"></i> Sign in</button>
+      <p class="text-xs text-slate-500 mt-2">Sample accounts: admin@pharma.com (admin123), pharma@pharma.com (pharma123), doctor@pharma.com (doctor123)</p>
+    </form>
+  </div>
+</div>
+{% endblock %}

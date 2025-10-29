@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <h2 class="text-3xl font-bold text-slate-800 flex items-center gap-2">
+    <i data-lucide="file-text" class="w-7 h-7 text-sky-600"></i> Orders
+  </h2>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+  <!-- Orders Accordion -->
+  <div class="lg:col-span-2">
+    <div class="card">
+      <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+        <i data-lucide="list" class="w-5 h-5 text-teal-600"></i> All Orders
+      </h3>
+      <div id="ordersAccordion" class="divide-y divide-slate-200">
+        {% for o in orders %}
+        <div class="accordion-item">
+          <button type="button"
+                  class="w-full flex justify-between items-center px-4 py-3 text-left hover:bg-slate-50 transition"
+                  onclick="toggleAccordion(this)">
+            <div>
+              <p class="font-semibold text-slate-700">Order #{{ o.order_id }}</p>
+              <p class="text-xs text-slate-500">Customer: {{ o.customer.name }} • Doctor: {{ o.doctor_name or 'N/A' }} • Date: {{ o.date.strftime("%Y-%m-%d") }}</p>
+            </div>
+            <span class="badge-teal"><i data-lucide="package" class="w-3 h-3"></i> {{ o.items|length }}</span>
+          </button>
+          <div class="accordion-content hidden px-4 pb-4">
+            <table class="min-w-full text-sm border border-slate-200 rounded-md overflow-hidden">
+              <thead class="bg-slate-100 text-slate-600">
+                <tr>
+                  <th class="th">Medicine</th>
+                  <th class="th">Category</th>
+                  <th class="th text-right">Qty</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                {% for it in o.items %}
+                <tr>
+                  <td class="td">{{ it.medicine.name }}</td>
+                  <td class="td">{{ it.medicine.category }}</td>
+                  <td class="td text-right">{{ it.quantity }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Order Form -->
+  <div class="card">
+    <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+      <i data-lucide="shopping-cart" class="w-5 h-5 text-sky-600"></i> New Order
+    </h3>
+    <form method="post" class="space-y-5">
+      <!-- Customer Info -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-semibold text-slate-600 flex items-center gap-1">
+          <i data-lucide="user" class="w-4 h-4 text-teal-600"></i> Customer Info
+        </h4>
+        <div class="form-field">
+          <label class="label">Customer</label>
+          <select name="customer_id" class="input" required>
+            {% for c in customers %}
+              <option value="{{ c.customer_id }}">{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="label">Doctor name</label>
+          <input type="text" name="doctor_name" class="input" placeholder="e.g., Dr. Verma">
+        </div>
+        <div class="form-field">
+          <label class="label">Date</label>
+          <input type="date" name="date" class="input" value="{{ (o.date if orders|length>0 else now()).strftime('%Y-%m-%d') if now else '' }}">
+        </div>
+      </div>
+
+      <!-- Order Items -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-semibold text-slate-600 flex items-center gap-1">
+          <i data-lucide="pill" class="w-4 h-4 text-sky-600"></i> Medicines
+        </h4>
+        <div id="itemsContainer" class="space-y-3">
+          <div class="grid grid-cols-5 gap-2 item-row">
+            <div class="col-span-3">
+              <label class="label">Medicine</label>
+              <select name="item_medicine_id[]" class="input" required>
+                {% for m in medicines %}
+                  <option value="{{ m.medicine_id }}">{{ m.name }} (Stock: {{ m.stock }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label class="label">Qty</label>
+              <input type="number" name="item_quantity[]" class="input" min="1" value="1" required>
+            </div>
+            <div class="flex items-end">
+              <button type="button" class="btn-outline w-full" onclick="removeItemRow(this)">
+                <i data-lucide="trash" class="w-4 h-4"></i> Remove
+              </button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-secondary w-full" onclick="addItemRow()">
+          <i data-lucide="plus" class="w-4 h-4"></i> Add another medicine
+        </button>
+      </div>
+
+      <!-- Submit -->
+      <div class="pt-4 border-t border-slate-200 flex flex-col gap-2">
+        <button type="submit" class="btn-primary w-full">
+          <i data-lucide="check" class="w-4 h-4"></i> Place Order
+        </button>
+        <p class="text-xs text-slate-500 text-center">Stock will be updated automatically after placing the order.</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Accordion logic: only one open at a time
+  function toggleAccordion(button) {
+    const item = button.parentElement;
+    const content = item.querySelector('.accordion-content');
+    const allContents = document.querySelectorAll('#ordersAccordion .accordion-content');
+
+    allContents.forEach(c => {
+      if (c !== content) c.classList.add('hidden');
+    });
+    content.classList.toggle('hidden');
+  }
+</script>
+{% endblock %}

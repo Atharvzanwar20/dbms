@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid md:grid-cols-2 gap-8 items-center">
+  <div>
+    <h1 class="text-3xl sm:text-4xl font-bold text-slate-800">Modern Pharmacy Management</h1>
+    <p class="mt-3 text-slate-600">Streamline stock, orders, suppliers, and prescriptions with a clean, responsive dashboard built for healthcare workflows.</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="{{ url_for('medicines') }}" class="btn-primary"><i data-lucide="pill" class="w-4 h-4"></i> Medicines</a>
+      <a href="{{ url_for('orders') }}" class="btn-secondary"><i data-lucide="file-text" class="w-4 h-4"></i> Orders</a>
+      <a href="{{ url_for('suppliers') }}" class="btn-secondary"><i data-lucide="truck" class="w-4 h-4"></i> Suppliers</a>
+      <a href="{{ url_for('contact') }}" class="btn-outline"><i data-lucide="mail" class="w-4 h-4"></i> Contact</a>
+    </div>
+
+    <div class="mt-8 grid sm:grid-cols-2 gap-4">
+      <div class="card">
+        <div class="flex items-center gap-3">
+          <span class="icon-badge bg-red-100 text-red-600"><i data-lucide="alert-triangle" class="w-4 h-4"></i></span>
+          <div>
+            <p class="font-medium">Low stock</p>
+            <p class="text-sm text-slate-500">{{ low_stock }} medicines below threshold</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="flex items-center gap-3">
+          <span class="icon-badge bg-amber-100 text-amber-600"><i data-lucide="clock" class="w-4 h-4"></i></span>
+          <div>
+            <p class="font-medium">Near expiry</p>
+            <p class="text-sm text-slate-500">{{ near_expiry }} medicines expiring within 30 days</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative">
+    <div class="rounded-2xl p-6 bg-gradient-to-br from-sky-100 via-teal-100 to-green-100 shadow-lg">
+      <img src="{{ url_for('static', filename='images/home_banner.jpg') }}"
+     alt="Pharmacy Banner"
+     class="w-full max-w-2xl h-auto mx-auto rounded-xl shadow-md ring-1 ring-slate-200/50">
+      <p class="mt-3 text-xs text-slate-500"></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
